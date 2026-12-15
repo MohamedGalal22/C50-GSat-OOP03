@@ -46,30 +46,67 @@ namespace OOPSession03
             //Part 02 — Practical
             //10 Main() Checklist
             // a.Create a Driver.
-            Driver driver = new Driver(1,"Ahmed","0103474");
+            #region Practical
+            //Driver driver = new Driver(1,"Ahmed","0103474");
 
-            // b. Create a DeliveryCenter.
-            DeliveryCenter deliveryCenter = new DeliveryCenter("Cairo Center");
+            //// b. Create a DeliveryCenter.
+            //DeliveryCenter deliveryCenter = new DeliveryCenter("Cairo Center");
 
-            // c. Assign the Driver to the DeliveryCenter.
-            deliveryCenter.Driver = driver;
+            //// c. Assign the Driver to the DeliveryCenter.
+            //deliveryCenter.Driver = driver;
 
-            // d. Create one StandardShipment.
-            DeliveryAddress address = new DeliveryAddress("Cairo", "Tahrir St", 42);
-            Shipment standardShipment = new StandardShipment("TRK001", "Standard Shipment", 10.0, 5.0m, address);
+            //// d. Create one StandardShipment.
+            //DeliveryAddress address = new DeliveryAddress("Cairo", "Tahrir St", 42);
+            //Shipment standardShipment = new StandardShipment("TRK001", "Standard Shipment", 10.0, 5.0m, address);
 
-            // e. Create one ExpressShipment
-            DeliveryAddress expressAddress = new DeliveryAddress("Alexandria", "Corniche Rd", 15);
-            Shipment expressShipment = new ExpressShipment("TRK-1002", "Urgent Documents", 1.5, 60M, expressAddress, 25M);
+            //// e. Create one ExpressShipment
+            //DeliveryAddress expressAddress = new DeliveryAddress("Alexandria", "Corniche Rd", 15);
+            //Shipment expressShipment = new ExpressShipment("TRK-1002", "Urgent Documents", 1.5, 60M, expressAddress, 25M);
 
-            // f. Create one InternationalShipment
-            DeliveryAddress intlAddress = new DeliveryAddress("Berlin", "Unter den Linden", 77);
-            Shipment internationalShipment = new InternationalShipment("Germany",150m, "TRK-1003", "Electronics", 4.0, 120, intlAddress);
+            //// f. Create one InternationalShipment
+            //DeliveryAddress intlAddress = new DeliveryAddress("Berlin", "Unter den Linden", 77);
+            //Shipment internationalShipment = new InternationalShipment("Germany",150m, "TRK-1003", "Electronics", 4.0, 120, intlAddress);
 
-            // g. Add all shipments to the DeliveryCenter.
-            deliveryCenter.AddShipment(standardShipment);
-            deliveryCenter.AddShipment(expressShipment);
-            deliveryCenter.AddShipment(internationalShipment);
+            //// g. Add all shipments to the DeliveryCenter.
+            //deliveryCenter.AddShipment(standardShipment);
+            //deliveryCenter.AddShipment(expressShipment);
+            //deliveryCenter.AddShipment(internationalShipment);
+
+            //// h. Print all shipments using PrintAllShipments().
+            //deliveryCenter.PrintAllShipments();
+
+            //// i. Call DeliveryHelper.PrintShipmentDetails() for each shipment
+            //DeliveryHelper.PrintShipmentDetails(standardShipment);
+            //DeliveryHelper.PrintShipmentDetails(expressShipment);
+            //DeliveryHelper.PrintShipmentDetails(internationalShipment);
+
+            //// j. Demonstrate both versions of UpdateWeight().
+            //Console.WriteLine($"Initial Weight - Standard: {standardShipment.Weight}, Express: {expressShipment.Weight}");
+            //standardShipment.UpdateWeight(15.0);
+            //expressShipment.UpdateWeight(2.0, 60);
+            //Console.WriteLine($"Updated Weight - Standard: {standardShipment.Weight}, Express: {expressShipment.Weight}");
+
+            //// k. Build a Shipment[] holding mixed types and print all of them in a loop.
+            //Shipment[] mixedShipments = { standardShipment, expressShipment, internationalShipment };
+            //foreach (Shipment shipment in mixedShipments)
+            //{
+            //    DeliveryHelper.PrintShipmentDetails(shipment);
+            //} 
+            #endregion
+
+            // l. Demonstrate the sealed class and sealed method (comments or code).
+
+            // // 1. Sealed class: CompletedShipment can be instantiated and used polymorphically,
+            // but cannot be inherited from (e.g., `class SubCompleted : CompletedShipment` fails to compile with CS0509).
+            DeliveryAddress completedAddress = new DeliveryAddress("Giza", "Haram St", 9);
+            Shipment completedShipment = new CompletedShipment("TRK-1004","Delivered Package",2.5,45M,completedAddress);
+            DeliveryHelper.PrintShipmentDetails(completedShipment);
+
+            // // 2. Sealed override method: PriorityInternationalShipment seals GenerateCustomsReport(),
+            // so subclasses cannot override it.
+            InternationalShipment priorityShipment = new PriorityInternationalShipment(
+                "France", 200M, "TRK-1005", "Priority Documents", 3.0, 100M,completedAddress);
+            priorityShipment.GenerateCustomsReport();
         }
     }
 }
