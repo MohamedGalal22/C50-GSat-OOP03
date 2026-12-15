@@ -65,6 +65,11 @@ namespace OOPSession03
             // f. Create one InternationalShipment
             DeliveryAddress intlAddress = new DeliveryAddress("Berlin", "Unter den Linden", 77);
             Shipment internationalShipment = new InternationalShipment("Germany",150m, "TRK-1003", "Electronics", 4.0, 120, intlAddress);
+
+            // g. Add all shipments to the DeliveryCenter.
+            deliveryCenter.AddShipment(standardShipment);
+            deliveryCenter.AddShipment(expressShipment);
+            deliveryCenter.AddShipment(internationalShipment);
         }
     }
 }
