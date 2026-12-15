@@ -1,5 +1,4 @@
-﻿using OOPSession03;
-namespace OOPSession03
+﻿namespace OOPSession03
 {
     internal class Program
     {
