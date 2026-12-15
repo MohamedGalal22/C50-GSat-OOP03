@@ -1,4 +1,5 @@
-﻿namespace OOPSession03
+﻿using OOPSession03;
+namespace OOPSession03
 {
     internal class Program
     {
@@ -41,6 +42,9 @@
             // it again triggers a compile-time error (CS0239: cannot override inherited member because it is sealed).
             #endregion
 
+            //Part 02 — Practical
+            
+            
         }
     }
 }

@@ -7,4 +7,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\Session01\Asignment\OOPSession02\OOPSession02\OOPSession02.csproj" />
+  </ItemGroup>
+
 </Project>
