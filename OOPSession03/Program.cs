@@ -92,7 +92,6 @@ namespace OOPSession03
             //{
             //    DeliveryHelper.PrintShipmentDetails(shipment);
             //} 
-            #endregion
 
             // l. Demonstrate the sealed class and sealed method (comments or code).
 
@@ -107,6 +106,8 @@ namespace OOPSession03
             InternationalShipment priorityShipment = new PriorityInternationalShipment(
                 "France", 200M, "TRK-1005", "Priority Documents", 3.0, 100M,completedAddress);
             priorityShipment.GenerateCustomsReport();
+
+            #endregion
         }
     }
 }
