@@ -1,4 +1,6 @@
-﻿namespace OOPSession03
+﻿using OOPSession02;
+
+namespace OOPSession03
 {
     internal class Program
     {
@@ -42,8 +44,27 @@
             #endregion
 
             //Part 02 — Practical
-            
-            
+            //10 Main() Checklist
+            // a.Create a Driver.
+            Driver driver = new Driver(1,"Ahmed","0103474");
+
+            // b. Create a DeliveryCenter.
+            DeliveryCenter deliveryCenter = new DeliveryCenter("Cairo Center");
+
+            // c. Assign the Driver to the DeliveryCenter.
+            deliveryCenter.Driver = driver;
+
+            // d. Create one StandardShipment.
+            DeliveryAddress address = new DeliveryAddress("Cairo", "Tahrir St", 42);
+            Shipment standardShipment = new StandardShipment("TRK001", "Standard Shipment", 10.0, 5.0m, address);
+
+            // e. Create one ExpressShipment
+            DeliveryAddress expressAddress = new DeliveryAddress("Alexandria", "Corniche Rd", 15);
+            Shipment expressShipment = new ExpressShipment("TRK-1002", "Urgent Documents", 1.5, 60M, expressAddress, 25M);
+
+            // f. Create one InternationalShipment
+            DeliveryAddress intlAddress = new DeliveryAddress("Berlin", "Unter den Linden", 77);
+            Shipment internationalShipment = new InternationalShipment("Germany",150m, "TRK-1003", "Electronics", 4.0, 120, intlAddress);
         }
     }
 }
